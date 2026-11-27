@@ -1,0 +1,3 @@
+veratag.controllers:
+  resource: ../src/php/Controller/
+  type: attribute

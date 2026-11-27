@@ -1,0 +1,43 @@
+{
+  "name": "kladero/veratag-contao-extension",
+  "description": "vera[tag] for Contao 5.7: synchronizes verifiable disclosure data and displays language-aware AI content disclosures on matching frontend pages.",
+  "type": "contao-bundle",
+  "license": "GPL-2.0-or-later",
+  "keywords": [
+    "contao",
+    "contao-extension",
+    "veratag",
+    "kladero",
+    "disclosure",
+    "transparency",
+    "ai",
+    "synchronization"
+  ],
+  "homepage": "https://vera-tag.com",
+  "authors": [
+    {
+      "name": "Kladero GmbH",
+      "homepage": "https://kladero.com",
+      "role": "Developer"
+    }
+  ],
+  "support": {
+    "issues": "https://github.com/kladero/veratag-contao-extension/issues",
+    "source": "https://github.com/kladero/veratag-contao-extension"
+  },
+  "require": {
+    "php": ">=8.4.0 <8.5.0",
+    "ext-sodium": "*",
+    "contao/core-bundle": ">=5.7.0 <5.8.0",
+    "doctrine/dbal": "^3.6 || ^4.0",
+    "symfony/http-client": "^7.4"
+  },
+  "autoload": {
+    "psr-4": {
+      "VeraTag\\Contao\\": "src/php/"
+    }
+  },
+  "extra": {
+    "contao-manager-plugin": "VeraTag\\Contao\\ContaoManager\\Plugin"
+  }
+}

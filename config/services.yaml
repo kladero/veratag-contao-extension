@@ -1,0 +1,29 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+  VeraTag\Contao\:
+    resource: ../src/php/
+    exclude:
+      - ../src/php/ContaoManager/
+      - ../src/php/VeraTagContaoBundle.php
+      - ../src/php/Domain/
+      - ../src/php/Exception/
+      - ../src/php/Bootstrap/GeneratedBuildConfig.php
+  VeraTag\Contao\Migration\VeraTagSchemaMigration:
+    tags:
+      - { name: contao.migration, priority: 0 }
+  VeraTag\Contao\Controller\AdminPageController:
+    arguments:
+      $csrfTokens: '@contao.csrf.token_manager'
+      $csrfTokenName: '%contao.csrf_token_name%'
+  VeraTag\Contao\Service\RendererDirectory:
+    arguments:
+      $publicDirectory: '%kernel.project_dir%/public'
+  VeraTag\Contao\Service\VerificationFileStorage:
+    arguments:
+      $publicDirectory: '%kernel.project_dir%/public'
+  VeraTag\Contao\Controller\AdminApiController:
+    arguments:
+      $csrfTokens: '@contao.csrf.token_manager'
+      $csrfTokenName: '%contao.csrf_token_name%'

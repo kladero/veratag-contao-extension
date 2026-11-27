@@ -1,0 +1,14 @@
+/* This stylesheet is owned by the Contao menu integration, not the React application. */
+.veratag-backend-menu-entry::before,
+.veratag-backend-menu-entry .menu-icon {
+  background-image: url("logos/veratag/vera-tag-mark-white.svg") !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: contain !important;
+}
+@media (prefers-color-scheme: light) {
+  .veratag-backend-menu-entry::before,
+  .veratag-backend-menu-entry .menu-icon {
+    background-image: url("logos/veratag/vera-tag-mark.svg") !important;
+  }
+}

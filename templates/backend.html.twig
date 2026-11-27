@@ -1,0 +1,12 @@
+{% extends '@Contao/be_main' %}
+{% block meta %}
+  {{ parent() }}
+  {# The admin UI is a module script that mounts once per page load; Turbo visits would swap the markup without running it again. #}
+  <meta name="turbo-visit-control" content="reload">
+{% endblock %}
+{% block main_content %}
+  <link rel="stylesheet" href="/bundles/veratagcontao/admin/veratag-admin-ui.css">
+  <div id="veratag-admin-root"></div>
+  <script>window.veratagAdminConfig = {{ veratag_config|raw }};</script>
+  <script type="module" src="/bundles/veratagcontao/admin/veratag-admin-ui.js"></script>
+{% endblock %}
